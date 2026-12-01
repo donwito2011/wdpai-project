@@ -20,6 +20,7 @@ $routing->get('/login', SecurityController::class, 'login');
 $routing->post('/login', SecurityController::class, 'login');
 $routing->get('/register', SecurityController::class, 'register');
 $routing->post('/register', SecurityController::class, 'register');
+$routing->get('/logout', SecurityController::class, 'logout');
 $routing->get('/', DefaultController::class, 'index');
 
 $routeFound = $routing->dispatch(

@@ -9,7 +9,7 @@
             <li><a class="sidebar__link" href="/characters"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg> Folders</a></li>
             <li><a class="sidebar__link" href="/characters/1"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"></use></svg> Active Sheet</a></li>
             <li><a class="sidebar__link" href="/characters/create"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#circle-plus"></use></svg> Create Character</a></li>
-            <li><a class="sidebar__link" href="/settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#settings"></use></svg> Vault Settings</a></li>
+            <li><a class="sidebar__link" href="/settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#settings"></use></svg> Settings</a></li>
         </ul>
     </nav>
 

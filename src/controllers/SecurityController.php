@@ -34,6 +34,12 @@ final class SecurityController extends AppController
         ], 'blank');
     }
 
+    public function logout(): void
+    {
+        // No session yet: nothing to clear. At the authentication stage this destroys the session first.
+        $this->redirect('/login');
+    }
+
     public function register(): void
     {
         $username = '';
