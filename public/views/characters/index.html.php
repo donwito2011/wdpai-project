@@ -1,100 +1,59 @@
-    <h1><?= htmlspecialchars($pageTitle) ?></h1>
+<?php
+$stylesheets = ['/css/views/characters.css'];
 
-    <section aria-labelledby="directory-heading">
-        <header>
-            <h2 id="directory-heading">Campaign Directory</h2>
-            <p>Archival Volumes</p>
-            <button type="button">Collapse panel</button>
-        </header>
+$characterTotal = array_sum(array_map(static fn (array $folder): int => count($folder['characters']), $folders));
+$plural = static fn (int $count, string $word): string => $count . ' ' . $word . ($count === 1 ? '' : 's');
+?>
 
-        <menu>
-            <li><button type="button">+ Campaign</button></li>
-            <li><button type="button">+ Folder</button></li>
-        </menu>
+<div class="folders">
+    <header class="folders__header">
+        <h1 class="folders__title"><?= htmlspecialchars($pageTitle) ?></h1>
+        <p class="folders__summary"><?= htmlspecialchars($plural(count($folders), 'folder')) ?> • <?= htmlspecialchars($plural($characterTotal, 'character')) ?></p>
+    </header>
 
-        <section>
-            <h3>Campaign Trees</h3>
-            <p>4 Nodes</p>
-            <ul>
-                <li>
-                    <details open>
-                        <summary>Curse of Strahd <small>Active</small> <small>2</small></summary>
-                        <ul>
-                            <li><a href="/characters/2">Aeloria Vane</a> <small>L5 Wiz</small></li>
-                            <li><a href="/characters/3">Kaelen Voss</a> <small>L5 Pal</small></li>
-                        </ul>
-                    </details>
-                </li>
-                <li>
-                    <details>
-                        <summary>Waterdeep: Dragon Heist <small>Bi-weekly</small> <small>1</small></summary>
-                    </details>
-                </li>
-                <li>
-                    <details>
-                        <summary>One-Shots &amp; Graveyard <small>3 Sheets</small></summary>
-                    </details>
-                </li>
-                <li>
-                    <details>
-                        <summary>Unorganized Drafts <small>1 Draft</small></summary>
-                    </details>
-                </li>
-            </ul>
-        </section>
-
-        <section>
-            <h3>Codex Quota</h3>
-            <p>6 of 20 Grimoires</p>
-            <meter min="0" max="20" value="6">6 / 20</meter>
-            <p>Automatic sync enabled with cloud tabletop ledger.</p>
-        </section>
-
-        <section>
-            <h3>Session Log Dispatch</h3>
-            <article>
-                <h4>Act III: The Amber Temple</h4>
-                <p><time>3d ago</time></p>
-                <p>Aeloria attained knowledge of flame glyphs while Kaelen resisted whispers from the sarcophagus.</p>
-            </article>
-        </section>
-    </section>
-
-    <section aria-labelledby="campaign-heading">
-        <search>
-            <form action="/characters" method="get">
-                <label for="character-search">Search characters</label>
-                <input type="search" id="character-search" name="q" placeholder="Search characters...">
+    <div class="folders__toolbar">
+        <search class="folders__search">
+            <form class="search" action="/characters" method="get">
+                <label class="visually-hidden" for="character-search">Search characters</label>
+                <svg class="icon search__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"></use></svg>
+                <input class="field__input search__input" type="search" id="character-search" name="q" placeholder="Search characters...">
             </form>
         </search>
 
-        <nav aria-label="Character filter">
-            <ul>
-                <li><a href="/characters" aria-current="page">All</a></li>
-                <li><a href="/characters?status=active">Active</a></li>
-                <li><a href="/characters?status=archived">Archived</a></li>
-                <li><a href="/characters?status=drafts">Drafts</a></li>
-            </ul>
-        </nav>
+        <button class="button button--secondary button--small" type="button">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder-plus"></use></svg>
+            New Folder
+        </button>
+        <a class="button button--primary button--small" href="/characters/create">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-plus"></use></svg>
+            New Character
+        </a>
+    </div>
 
-        <a href="/characters/create">+ New Character</a>
+    <ul class="folder-list">
+        <?php foreach ($folders as $folder): ?>
+            <li>
+                <details class="folder"<?= $folder['open'] ? ' open' : '' ?>>
+                    <summary class="folder__summary">
+                        <svg class="icon folder__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg>
+                        <span class="folder__name"><?= htmlspecialchars($folder['name']) ?></span>
+                        <span class="folder__count"><?= htmlspecialchars($plural(count($folder['characters']), 'character')) ?></span>
+                        <svg class="icon folder__chevron" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"></use></svg>
+                    </summary>
 
-        <header>
-            <p>Campaign Active</p>
-            <p>Weekly Friday, 19:30 EST</p>
-            <h2 id="campaign-heading">Curse of Strahd</h2>
-            <p>Barovia, Valley of Shadows. The party has entered the...</p>
-            <p>Next game session: <time datetime="10-24">Oct 24</time> • 4 days remaining</p>
-            <menu>
-                <li><button type="button">Campaign notes</button></li>
-                <li><button type="button">Share</button></li>
-                <li><button type="button">Campaign settings</button></li>
-            </menu>
-        </header>
-
-        <aside>
-            <h3>Add another adventurer to Curse of Strahd</h3>
-            <p>Import standard JSON 5e statblock, roll from point buy, or duplicate an existing template.</p>
-            <a href="/characters/create">Create Entry</a>
-        </aside>
-    </section>
+                    <ul class="roster">
+                        <?php foreach ($folder['characters'] as $hero): ?>
+                            <li>
+                                <a class="hero" href="/characters/<?= (int) $hero['id'] ?>">
+                                    <span class="hero__level">L<?= (int) $hero['level'] ?></span>
+                                    <span class="hero__name"><?= htmlspecialchars($hero['name']) ?></span>
+                                    <span class="hero__details"><?= htmlspecialchars($hero['race']) ?> • <?= htmlspecialchars($hero['class']) ?></span>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </details>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</div>

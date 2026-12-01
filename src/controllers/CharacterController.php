@@ -6,10 +6,14 @@ namespace App\Controller;
 
 final class CharacterController extends AppController
 {
+    /** The only character with a working sheet until the CRUD stage. */
+    private const SAMPLE_CHARACTER_ID = 1;
+
     public function index(): void
     {
         $this->render('characters/index', [
-            'pageTitle' => 'Folders & Campaigns',
+            'pageTitle' => 'Folders',
+            'folders' => $this->findFolders(),
         ]);
     }
 
@@ -22,19 +26,83 @@ final class CharacterController extends AppController
 
     public function show(int $id): void
     {
+        $character = $this->findCharacter($id);
+
+        if ($character === null) {
+            $this->notFound();
+            return;
+        }
+
         $this->render('characters/show', [
             'pageTitle' => 'Character Sheet',
-            'character' => $this->findCharacter($id),
+            'character' => $character,
         ]);
     }
 
     /**
-     * Sample character until the database stage: later this becomes a repository query by $id.
+     * Mock folders until the CRUD stage. Every character links to /characters/{id},
+     * but only the sample character has a sheet — the other ids answer with 404 for now.
      *
-     * @return array<string, mixed>
+     * @return list<array{name: string, open: bool, characters: list<array<string, mixed>>}>
      */
-    private function findCharacter(int $id): array
+    private function findFolders(): array
     {
+        $sample = $this->findCharacter(self::SAMPLE_CHARACTER_ID);
+
+        return [
+            [
+                'name' => 'Curse of Strahd',
+                'open' => true,
+                'characters' => [
+                    [
+                        'id' => $sample['id'],
+                        'name' => $sample['name'],
+                        'level' => $sample['level'],
+                        'race' => $sample['race'],
+                        'class' => $sample['class'],
+                    ],
+                    ['id' => 2, 'name' => 'Aeloria Vane', 'level' => 5, 'race' => 'High Elf', 'class' => 'Wizard'],
+                    ['id' => 3, 'name' => 'Kaelen Voss', 'level' => 5, 'race' => 'Human', 'class' => 'Paladin'],
+                ],
+            ],
+            [
+                'name' => 'Waterdeep: Dragon Heist',
+                'open' => true,
+                'characters' => [
+                    ['id' => 4, 'name' => 'Bimble Nackle', 'level' => 3, 'race' => 'Forest Gnome', 'class' => 'Rogue'],
+                ],
+            ],
+            [
+                'name' => 'One-Shots',
+                'open' => false,
+                'characters' => [
+                    ['id' => 5, 'name' => 'Doran Ironfist', 'level' => 3, 'race' => 'Hill Dwarf', 'class' => 'Cleric'],
+                    ['id' => 6, 'name' => 'Nyx', 'level' => 4, 'race' => 'Tabaxi', 'class' => 'Rogue'],
+                    ['id' => 7, 'name' => 'Old Tom Brambles', 'level' => 2, 'race' => 'Human', 'class' => 'Bard'],
+                ],
+            ],
+            [
+                'name' => 'Drafts',
+                'open' => true,
+                'characters' => [
+                    ['id' => 8, 'name' => 'Malakar', 'level' => 1, 'race' => 'Tiefling', 'class' => 'Warlock'],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Sample character until the database stage: later this becomes a repository query by $id.
+     * Returns null for any id that does not exist (currently: everything except the sample).
+     *
+     * @return array<string, mixed>|null
+     */
+    private function findCharacter(int $id): ?array
+    {
+        if ($id !== self::SAMPLE_CHARACTER_ID) {
+            return null;
+        }
+
         $abilityScores = ['STR' => 18, 'DEX' => 12, 'CON' => 16, 'INT' => 10, 'WIS' => 13, 'CHA' => 8];
 
         $abilities = [];

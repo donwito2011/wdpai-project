@@ -29,6 +29,19 @@ abstract class AppController
     }
 
     /**
+     * Responds with the 404 page. Used by the front controller for unknown routes
+     * and by controllers when a requested resource (e.g. a character id) does not exist.
+     */
+    public function notFound(): void
+    {
+        http_response_code(404);
+
+        $this->render('errors/not-found', [
+            'pageTitle' => 'Page not found',
+        ], 'blank');
+    }
+
+    /**
      * Renders a view inside a layout from public/views/layouts/.
      * The view output is available in the layout as $content.
      */

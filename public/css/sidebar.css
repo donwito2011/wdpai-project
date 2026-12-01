@@ -86,14 +86,14 @@
   color: var(--color-brand);
 }
 
-.sidebar__campaign {
+.sidebar__folder {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-1);
 }
 
-.sidebar__campaign .sidebar__link {
+.sidebar__folder .sidebar__link {
   flex: 1;
   font-size: 0.9rem;
 }

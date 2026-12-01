@@ -1,3 +1,5 @@
+/* Styles for the characters area: folders list (characters/index) and sheet (characters/show). */
+
 /* ==========================================================================
    Character sheet (characters/show)
    ========================================================================== */
@@ -566,4 +568,208 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* ==========================================================================
+   Folders (characters/index)
+   ========================================================================== */
+
+.folders {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 76rem;
+}
+
+.folders__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.folders__title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+}
+
+.folders__summary {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Toolbar: search grows, action buttons keep their width. */
+.folders__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.folders__search {
+  flex: 1 1 20rem;
+}
+
+.search {
+  position: relative;
+}
+
+.search__icon {
+  position: absolute;
+  top: 50%;
+  left: 0.875rem;
+  color: var(--color-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search__input {
+  padding-left: 2.75rem;
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.folders__toolbar > .button {
+  min-height: 2.875rem;
+}
+
+/* Folder groups ------------------------------------------------------------ */
+
+.folder-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folder {
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.folder__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  list-style: none;
+  cursor: pointer;
+}
+
+.folder__summary::-webkit-details-marker {
+  display: none;
+}
+
+.folder__summary:hover {
+  background-color: var(--color-surface-muted);
+}
+
+.folder__summary:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.folder[open] > .folder__summary {
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.folder__icon {
+  font-size: 1.25rem;
+  color: var(--color-brand);
+}
+
+.folder__name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.folder__count {
+  margin-left: auto;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.folder__chevron {
+  font-size: 1.25rem;
+  color: var(--color-muted);
+  transition: transform 0.15s ease;
+}
+
+.folder[open] .folder__chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder__chevron {
+    transition: none;
+  }
+}
+
+/* Characters in a folder --------------------------------------------------- */
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) var(--space-3) var(--space-3);
+  list-style: none;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "level name"
+    "level details";
+  align-content: center;
+  align-items: center;
+  column-gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+  background-color: var(--color-surface-muted);
+}
+
+.hero:hover {
+  border-color: var(--color-brand);
+  opacity: 1;
+}
+
+.hero__level {
+  display: grid;
+  grid-area: level;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  color: var(--color-on-brand);
+  background-color: var(--color-brand);
+}
+
+.hero__name {
+  grid-area: name;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.hero__details {
+  grid-area: details;
+  font-size: 0.875rem;
+  color: var(--color-muted);
 }
