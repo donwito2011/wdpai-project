@@ -19,6 +19,16 @@ abstract class AppController
     }
 
     /**
+     * Redirects after a successful POST (POST → redirect → GET).
+     * 303 See Other makes the browser follow up with GET, so a refresh does not resend the form.
+     */
+    protected function redirect(string $path): never
+    {
+        header('Location: ' . $path, true, 303);
+        exit;
+    }
+
+    /**
      * Renders a view inside a layout from public/views/layouts/.
      * The view output is available in the layout as $content.
      * Pass $layout = null to render the view on its own (full HTML document).

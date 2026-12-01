@@ -20,6 +20,7 @@ $routing->get('/characters/create', CharacterController::class, 'create');
 $routing->get('/characters/{id}', CharacterController::class, 'show');
 $routing->get('/settings', SettingsController::class, 'index');
 $routing->get('/login', SecurityController::class, 'login');
+$routing->post('/login', SecurityController::class, 'login');
 $routing->get('/', DefaultController::class, 'index');
 
 $routeFound = $routing->dispatch(
