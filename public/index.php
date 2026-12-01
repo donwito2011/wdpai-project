@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Controller\CharacterController;
 use App\Controller\DefaultController;
 use App\Controller\ProjectController;
+use App\Controller\SettingsController;
 use App\Routing;
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
@@ -15,6 +16,7 @@ $routing->get('/projects', ProjectController::class, 'index');
 $routing->get('/projects/{id}', ProjectController::class, 'show');
 $routing->get('/characters', CharacterController::class, 'index');
 $routing->get('/characters/{id}', CharacterController::class, 'show');
+$routing->get('/settings', SettingsController::class, 'index');
 $routing->get('/', DefaultController::class, 'index');
 
 $routeFound = $routing->dispatch(
