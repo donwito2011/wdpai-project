@@ -177,6 +177,56 @@ input:focus-visible {
   font-weight: 400;
 }
 
+/* Segmented control: a row of radio buttons styled as one switch --------- */
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--color-surface-muted);
+}
+
+.segmented__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+/* The radio stays in the DOM (keyboard + screen readers) but is visually replaced by the label. */
+.segmented__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented__option:hover {
+  color: var(--color-text);
+}
+
+.segmented__option:has(.segmented__input:checked) {
+  color: var(--color-brand);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.segmented__option:has(.segmented__input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 /* Panel: card for a page section (title, optional meta text, content) ----- */
 
 .panel {

@@ -35,7 +35,9 @@ Bez frameworków i zewnętrznych bibliotek.
   (`.button`, `.field`, `.checkbox`, `.divider`), layouty.
 - `public/css/sidebar.css` — style sidebaru, ładowane przez layout `app`.
 - `public/css/views/<obszar>.css` — style konkretnych widoków, np. `auth.css`, `error.css`.
-- `public/js/` — skrypty dołączane w layoutach z `defer`, np. `theme.js` (przełącznik motywu w Settings).
+- `public/js/` — skrypty z `defer`: `theme.js` (motyw, ładowany przez layouty) i skrypty konkretnych widoków,
+  np. `builder.js` (kreator: modyfikatory i podsumowanie liczone na żywo, wartości cech 8–20).
+  Widok deklaruje je w pierwszej linii: `<?php $scripts = ['/js/builder.js']; ?>` — layout ładuje je po CSS.
 - `public/assets/icons/sprite.svg` — sprite ikon Lucide (`<symbol id="nazwa">`), licencja w `LICENSE-lucide.txt`.
 
 ## Konwencje kodu
@@ -80,7 +82,9 @@ Bez frameworków i zewnętrznych bibliotek.
   - Do czasu bazy danych nie ma prawdziwego logowania, rejestracji ani zapisu — tylko odbiór i walidacja danych.
     Formularze CRUD (np. Create Character) czekają na etap z PostgreSQL.
 - Przyciski, które niczego nie wysyłają, mają `type="button"`. JavaScript tylko do zachowań interfejsu
-  objętych bieżącym etapem (np. motyw), bez logiki aplikacji; dynamiczna walidacja w JS to osobny, późniejszy etap.
+  (motyw, podgląd wyliczeń w kreatorze), bez zapisu danych i logiki aplikacji.
+  Reguły (zakresy, bazy wyliczeń) przekazuj z PHP przez atrybuty `min`/`max`/`data-*`, nie duplikuj ich w JS;
+  serwer i tak waliduje dane, gdy formularz zostanie wysłany.
 - Ikony wyłącznie z **Lucide** (https://lucide.dev, licencja ISC) — jedno źródło, jeden styl.
   - Wstawiaj przez sprite, nie kopiuj SVG do widoków:
     `<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#heart"></use></svg>`.

@@ -2,6 +2,14 @@
 <!-- Icon sprite built from Lucide (lucide-static v1.85.0), ISC License — see LICENSE-lucide.txt.
      Usage: <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#heart"></use></svg> -->
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow-left" viewBox="0 0 24 24">
+    <path d="m12 19-7-7 7-7" />
+    <path d="M19 12H5" />
+  </symbol>
+  <symbol id="arrow-right" viewBox="0 0 24 24">
+    <path d="M5 12h14" />
+    <path d="m12 5 7 7-7 7" />
+  </symbol>
   <symbol id="award" viewBox="0 0 24 24">
     <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
     <circle cx="12" cy="8" r="6" />
@@ -12,6 +20,9 @@
     <path d="M8 18h8" />
     <path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" />
     <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24">
+    <path d="M20 6 9 17l-5-5" />
   </symbol>
   <symbol id="chevron-down" viewBox="0 0 24 24">
     <path d="m6 9 6 6 6-6" />

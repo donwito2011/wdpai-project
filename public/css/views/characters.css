@@ -728,3 +728,144 @@
   font-size: 0.875rem;
   color: var(--color-muted);
 }
+
+/* ==========================================================================
+   Hero builder (characters/create)
+   ========================================================================== */
+
+.builder {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 56rem;
+}
+
+.builder__header {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.builder__header > p,
+.builder__title {
+  margin: 0;
+}
+
+.builder__step {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.builder__title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+}
+
+.builder__hero {
+  color: var(--color-muted);
+}
+
+/* Stepper: numbered steps, done steps get a check mark ------------------- */
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepper__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 4px solid var(--color-border);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.stepper__marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--color-surface-muted);
+}
+
+.stepper__step--done,
+.stepper__step--current {
+  border-top-color: var(--color-brand);
+  color: var(--color-text);
+}
+
+.stepper__step--done .stepper__marker {
+  color: var(--color-brand);
+  background-color: var(--color-brand-soft);
+}
+
+.stepper__step--current .stepper__marker {
+  color: var(--color-on-brand);
+  background-color: var(--color-brand);
+}
+
+/* Ability score inputs ----------------------------------------------------- */
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.score {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background-color: var(--color-surface-muted);
+}
+
+.score__name {
+  font-weight: 700;
+}
+
+.score__input {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  background-color: var(--color-surface);
+}
+
+.score__mod {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.score__mod strong {
+  color: var(--color-brand);
+}
+
+/* Summary & navigation ----------------------------------------------------- */
+
+.builder__summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.builder__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}

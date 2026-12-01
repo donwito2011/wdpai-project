@@ -10,6 +10,9 @@
         <link rel="stylesheet" href="<?= htmlspecialchars($stylesheet) ?>">
     <?php endforeach; ?>
     <script src="/js/theme.js" defer></script>
+    <?php foreach ($scripts ?? [] as $script): ?>
+        <script src="<?= htmlspecialchars($script) ?>" defer></script>
+    <?php endforeach; ?>
 </head>
 <body class="page-centered">
 <?= $content ?>
