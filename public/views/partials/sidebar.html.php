@@ -9,7 +9,6 @@
             <li><a class="sidebar__link" href="/characters">Folders &amp; Campaigns</a></li>
             <li><a class="sidebar__link" href="/characters/1">Active Sheet</a></li>
             <li><a class="sidebar__link" href="/characters/create">Create Character</a></li>
-            <li><a class="sidebar__link" href="/spells">Spells &amp; Grimoire</a></li>
             <li><a class="sidebar__link" href="/settings">Vault Settings</a></li>
         </ul>
     </nav>
