@@ -411,6 +411,11 @@ input:focus-visible {
   padding: var(--space-4);
 }
 
+/* Each view's root element sets its own max-width; on wide screens it is centred next to the sidebar. */
+.app__content > * {
+  margin-inline: auto;
+}
+
 /* Blank layout (layouts/blank: login, register, 404): content centered on the page */
 .page-centered {
   display: grid;
