@@ -8,14 +8,14 @@ final class DefaultController extends AppController
 {
     public function index(): void
     {
-        $this->render('home', [
+        $this->render('home/index', [
             'pageTitle' => 'Moja aplikacja',
         ]);
     }
 
     public function notFound(): void
     {
-        $this->render('not-found', [
+        $this->render('errors/not-found', [
             'pageTitle' => 'Nie znaleziono strony',
         ]);
     }

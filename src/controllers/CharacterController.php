@@ -8,14 +8,14 @@ final class CharacterController extends AppController
 {
     public function index(): void
     {
-        $this->render('characters', [
+        $this->render('characters/index', [
             'pageTitle' => 'Folders & Campaigns',
         ]);
     }
 
     public function show(int $id): void
     {
-        $this->render('character', [
+        $this->render('characters/show', [
             'pageTitle' => 'Character Sheet',
             'characterId' => $id,
             'name' => 'Valeros Thorn',
