@@ -1,3 +1,5 @@
+<?php $stylesheets = ['/css/views/error.css']; ?>
+
 <main class="error">
     <p class="error__code">Error 404</p>
     <h1 class="error__title"><?= htmlspecialchars($pageTitle) ?></h1>

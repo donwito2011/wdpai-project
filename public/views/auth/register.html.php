@@ -1,3 +1,5 @@
+<?php $stylesheets = ['/css/views/auth.css']; ?>
+
 <main class="auth">
     <header class="auth__header">
         <h1 class="auth__title">Character Vault</h1>

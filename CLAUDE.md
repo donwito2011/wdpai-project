@@ -31,7 +31,10 @@ Bez frameworków i zewnętrznych bibliotek.
 - `public/views/<obszar>/<akcja>.html.php` — widoki, np. `characters/show` (tylko treść strony).
 - `public/views/layouts/` — rama dokumentu: `app` (sidebar + `<main>`) i `blank` (bez sidebaru, np. Login, 404).
 - `public/views/partials/` — fragmenty dołączane przez layouty: `sidebar.html.php`, `theme.html.php`.
-- `public/css/style.css` — jeden wspólny arkusz.
+- `public/css/style.css` — globalny arkusz (każda strona): tokeny i motywy, reset, base, komponenty
+  (`.button`, `.field`, `.checkbox`, `.divider`), layouty.
+- `public/css/sidebar.css` — style sidebaru, ładowane przez layout `app`.
+- `public/css/views/<obszar>.css` — style konkretnych widoków, np. `auth.css`, `error.css`.
 - `public/js/` — skrypty dołączane w layoutach z `defer`, np. `theme.js` (przełącznik motywu w Settings).
 - `ProjectController` i widoki `project`/`projects` to przykład z laboratorium — nie rozbudowuj ich.
 
@@ -49,6 +52,9 @@ Bez frameworków i zewnętrznych bibliotek.
 - Dane w HTML zawsze przez `htmlspecialchars()`, liczby przez `(int)`.
 - CSS: tokeny w `:root` (nazwy wg roli, np. `--color-brand`), klasy w stylu BEM,
   nowe reguły tylko na istniejących tokenach. Bez stylów inline i `!important`.
+- Style strony trafiają do `css/views/<obszar>.css`, nie do `style.css`. Widok deklaruje swoje arkusze
+  w pierwszej linii: `<?php $stylesheets = ['/css/views/auth.css']; ?>` — layout ładuje je po `style.css`.
+  Do `style.css` dodawaj tylko rzeczy współdzielone przez wiele stron (tokeny, komponenty, layouty).
 - Na razie aplikacja jest testowana na PC — styluj wersję desktopową.
 
 ## Zasady bieżącego etapu

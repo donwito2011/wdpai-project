@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Sidebar (partials/sidebar) — loaded by layouts/app
+   ========================================================================== */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border);
+  background-color: var(--color-surface-muted);
+}
+
+.sidebar__brand {
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+}
+
+.sidebar__logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.sidebar__section {
+  padding: var(--space-3) var(--space-2) 0;
+}
+
+.sidebar__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar__heading {
+  margin: 0 0 var(--space-1);
+  padding-inline: var(--space-1);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.sidebar__list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar__link {
+  display: block;
+  padding: 0.6rem var(--space-1);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.sidebar__link:hover {
+  background-color: var(--color-surface);
+  opacity: 1;
+}
+
+.sidebar__add {
+  margin-bottom: var(--space-1);
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 1.25rem;
+  color: var(--color-muted);
+  background: none;
+  cursor: pointer;
+}
+
+.sidebar__add:hover {
+  color: var(--color-brand);
+}
+
+.sidebar__campaign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.sidebar__campaign .sidebar__link {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.sidebar__meta {
+  padding-right: var(--space-1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.sidebar__user {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--space-1);
+  margin-top: auto;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.sidebar__user-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.sidebar__logout {
+  font-size: 0.875rem;
+}
