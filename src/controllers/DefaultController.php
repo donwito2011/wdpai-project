@@ -10,13 +10,13 @@ final class DefaultController extends AppController
     {
         $this->render('home/index', [
             'pageTitle' => 'Moja aplikacja',
-        ]);
+        ], null);
     }
 
     public function notFound(): void
     {
         $this->render('errors/not-found', [
             'pageTitle' => 'Page not found',
-        ]);
+        ], 'blank');
     }
 }

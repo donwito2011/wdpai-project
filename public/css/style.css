@@ -280,12 +280,6 @@ input:focus-visible {
 
 /* Desktop: the whole login becomes one centered card (as in the prototype) */
 @media (min-width: 48rem) {
-  .auth-page {
-    display: grid;
-    place-content: center;
-    min-height: 100vh;
-  }
-
   .auth {
     width: 32rem;
     padding: var(--space-4);
@@ -304,9 +298,10 @@ input:focus-visible {
    5. Error view (404)
    ========================================================================== */
 
-.error-page {
+/* Blank layout (login, 404): content centered on the page */
+.page-centered {
   display: grid;
-  place-content: center;
+  align-content: center;
   min-height: 100vh;
 }
 

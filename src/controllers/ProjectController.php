@@ -10,7 +10,7 @@ final class ProjectController extends AppController
     {
         $this->render('projects', [
             'pageTitle' => 'Projekty',
-        ]);
+        ], null);
     }
 
     public function show(int $id): void
@@ -18,6 +18,6 @@ final class ProjectController extends AppController
         $this->render('project', [
             'pageTitle' => 'Szczegóły projektu',
             'projectId' => $id,
-        ]);
+        ], null);
     }
 }
