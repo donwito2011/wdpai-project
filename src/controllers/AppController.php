@@ -31,18 +31,12 @@ abstract class AppController
     /**
      * Renders a view inside a layout from public/views/layouts/.
      * The view output is available in the layout as $content.
-     * Pass $layout = null to render the view on its own (full HTML document).
      */
-    protected function render(string $template, array $variables = [], ?string $layout = 'app'): void
+    protected function render(string $template, array $variables = [], string $layout = 'app'): void
     {
         $templatePath = $this->viewPath($template);
 
         extract($variables, EXTR_SKIP);
-
-        if ($layout === null) {
-            require $templatePath;
-            return;
-        }
 
         $layoutPath = $this->viewPath('layouts/' . $layout);
 
