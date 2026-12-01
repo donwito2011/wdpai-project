@@ -1,100 +1,137 @@
-    <h1><?= htmlspecialchars($pageTitle) ?></h1>
+<?php $stylesheets = ['/css/views/characters.css']; ?>
 
-    <section aria-labelledby="directory-heading">
-        <header>
-            <h2 id="directory-heading">Campaign Directory</h2>
-            <p>Archival Volumes</p>
-            <button type="button">Collapse panel</button>
-        </header>
+<div class="folders">
+    <header class="folders__header">
+        <h1 class="folders__title"><?= htmlspecialchars($pageTitle) ?></h1>
+        <p class="folders__summary">4 folders • 8 characters</p>
+    </header>
 
-        <menu>
-            <li><button type="button">+ Campaign</button></li>
-            <li><button type="button">+ Folder</button></li>
-        </menu>
-
-        <section>
-            <h3>Campaign Trees</h3>
-            <p>4 Nodes</p>
-            <ul>
-                <li>
-                    <details open>
-                        <summary>Curse of Strahd <small>Active</small> <small>2</small></summary>
-                        <ul>
-                            <li><a href="/characters/2">Aeloria Vane</a> <small>L5 Wiz</small></li>
-                            <li><a href="/characters/3">Kaelen Voss</a> <small>L5 Pal</small></li>
-                        </ul>
-                    </details>
-                </li>
-                <li>
-                    <details>
-                        <summary>Waterdeep: Dragon Heist <small>Bi-weekly</small> <small>1</small></summary>
-                    </details>
-                </li>
-                <li>
-                    <details>
-                        <summary>One-Shots &amp; Graveyard <small>3 Sheets</small></summary>
-                    </details>
-                </li>
-                <li>
-                    <details>
-                        <summary>Unorganized Drafts <small>1 Draft</small></summary>
-                    </details>
-                </li>
-            </ul>
-        </section>
-
-        <section>
-            <h3>Codex Quota</h3>
-            <p>6 of 20 Grimoires</p>
-            <meter min="0" max="20" value="6">6 / 20</meter>
-            <p>Automatic sync enabled with cloud tabletop ledger.</p>
-        </section>
-
-        <section>
-            <h3>Session Log Dispatch</h3>
-            <article>
-                <h4>Act III: The Amber Temple</h4>
-                <p><time>3d ago</time></p>
-                <p>Aeloria attained knowledge of flame glyphs while Kaelen resisted whispers from the sarcophagus.</p>
-            </article>
-        </section>
-    </section>
-
-    <section aria-labelledby="campaign-heading">
-        <search>
-            <form action="/characters" method="get">
-                <label for="character-search">Search characters</label>
-                <input type="search" id="character-search" name="q" placeholder="Search characters...">
+    <div class="folders__toolbar">
+        <search class="folders__search">
+            <form class="search" action="/characters" method="get">
+                <label class="visually-hidden" for="character-search">Search characters</label>
+                <svg class="icon search__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"></use></svg>
+                <input class="field__input search__input" type="search" id="character-search" name="q" placeholder="Search characters...">
             </form>
         </search>
 
-        <nav aria-label="Character filter">
-            <ul>
-                <li><a href="/characters" aria-current="page">All</a></li>
-                <li><a href="/characters?status=active">Active</a></li>
-                <li><a href="/characters?status=archived">Archived</a></li>
-                <li><a href="/characters?status=drafts">Drafts</a></li>
-            </ul>
-        </nav>
+        <button class="button button--secondary button--small" type="button">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder-plus"></use></svg>
+            New Folder
+        </button>
+        <a class="button button--primary button--small" href="/characters/create">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-plus"></use></svg>
+            New Character
+        </a>
+    </div>
 
-        <a href="/characters/create">+ New Character</a>
+    <ul class="folder-list">
+        <li>
+            <details class="folder" open>
+                <summary class="folder__summary">
+                    <svg class="icon folder__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg>
+                    <span class="folder__name">Curse of Strahd</span>
+                    <span class="folder__count">3 characters</span>
+                    <svg class="icon folder__chevron" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"></use></svg>
+                </summary>
+                <ul class="roster">
+                    <li>
+                        <a class="hero" href="/characters/1">
+                            <span class="hero__level">L5</span>
+                            <span class="hero__name">Valeros Thorn</span>
+                            <span class="hero__details">Human • Fighter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="hero" href="/characters/2">
+                            <span class="hero__level">L5</span>
+                            <span class="hero__name">Aeloria Vane</span>
+                            <span class="hero__details">High Elf • Wizard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="hero" href="/characters/3">
+                            <span class="hero__level">L5</span>
+                            <span class="hero__name">Kaelen Voss</span>
+                            <span class="hero__details">Human • Paladin</span>
+                        </a>
+                    </li>
+                </ul>
+            </details>
+        </li>
 
-        <header>
-            <p>Campaign Active</p>
-            <p>Weekly Friday, 19:30 EST</p>
-            <h2 id="campaign-heading">Curse of Strahd</h2>
-            <p>Barovia, Valley of Shadows. The party has entered the...</p>
-            <p>Next game session: <time datetime="10-24">Oct 24</time> • 4 days remaining</p>
-            <menu>
-                <li><button type="button">Campaign notes</button></li>
-                <li><button type="button">Share</button></li>
-                <li><button type="button">Campaign settings</button></li>
-            </menu>
-        </header>
+        <li>
+            <details class="folder" open>
+                <summary class="folder__summary">
+                    <svg class="icon folder__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg>
+                    <span class="folder__name">Waterdeep: Dragon Heist</span>
+                    <span class="folder__count">1 character</span>
+                    <svg class="icon folder__chevron" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"></use></svg>
+                </summary>
+                <ul class="roster">
+                    <li>
+                        <a class="hero" href="/characters/4">
+                            <span class="hero__level">L3</span>
+                            <span class="hero__name">Bimble Nackle</span>
+                            <span class="hero__details">Forest Gnome • Rogue</span>
+                        </a>
+                    </li>
+                </ul>
+            </details>
+        </li>
 
-        <aside>
-            <h3>Add another adventurer to Curse of Strahd</h3>
-            <p>Import standard JSON 5e statblock, roll from point buy, or duplicate an existing template.</p>
-            <a href="/characters/create">Create Entry</a>
-        </aside>
-    </section>
+        <li>
+            <details class="folder">
+                <summary class="folder__summary">
+                    <svg class="icon folder__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg>
+                    <span class="folder__name">One-Shots</span>
+                    <span class="folder__count">3 characters</span>
+                    <svg class="icon folder__chevron" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"></use></svg>
+                </summary>
+                <ul class="roster">
+                    <li>
+                        <a class="hero" href="/characters/5">
+                            <span class="hero__level">L3</span>
+                            <span class="hero__name">Doran Ironfist</span>
+                            <span class="hero__details">Hill Dwarf • Cleric</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="hero" href="/characters/6">
+                            <span class="hero__level">L4</span>
+                            <span class="hero__name">Nyx</span>
+                            <span class="hero__details">Tabaxi • Rogue</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="hero" href="/characters/7">
+                            <span class="hero__level">L2</span>
+                            <span class="hero__name">Old Tom Brambles</span>
+                            <span class="hero__details">Human • Bard</span>
+                        </a>
+                    </li>
+                </ul>
+            </details>
+        </li>
+
+        <li>
+            <details class="folder" open>
+                <summary class="folder__summary">
+                    <svg class="icon folder__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg>
+                    <span class="folder__name">Drafts</span>
+                    <span class="folder__count">1 character</span>
+                    <svg class="icon folder__chevron" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"></use></svg>
+                </summary>
+                <ul class="roster">
+                    <li>
+                        <a class="hero" href="/characters/8">
+                            <span class="hero__level">L1</span>
+                            <span class="hero__name">Malakar</span>
+                            <span class="hero__details">Tiefling • Warlock</span>
+                        </a>
+                    </li>
+                </ul>
+            </details>
+        </li>
+    </ul>
+</div>

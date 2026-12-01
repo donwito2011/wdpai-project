@@ -9,7 +9,7 @@ final class CharacterController extends AppController
     public function index(): void
     {
         $this->render('characters/index', [
-            'pageTitle' => 'Folders & Campaigns',
+            'pageTitle' => 'Folders',
         ]);
     }
 
