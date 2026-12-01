@@ -1,5 +1,6 @@
 <?php
 $stylesheets = ['/css/views/characters.css'];
+$scripts = ['/js/builder.js'];
 
 $steps = $builder['steps'];
 $current = (int) $builder['currentStep'];
@@ -7,7 +8,7 @@ $previousStep = $steps[$current - 2] ?? null;
 $nextStep = $steps[$current] ?? null;
 ?>
 
-<div class="builder">
+<div class="builder" data-builder>
     <header class="builder__header">
         <p class="builder__step">Step <?= $current ?> of <?= count($steps) ?></p>
         <h1 class="builder__title"><?= htmlspecialchars($builder['stepTitle']) ?></h1>
@@ -61,8 +62,19 @@ $nextStep = $steps[$current] ?? null;
                 <?php $inputId = 'score-' . $ability['key']; ?>
                 <li class="score">
                     <label class="score__name" for="<?= htmlspecialchars($inputId) ?>"><?= htmlspecialchars($ability['name']) ?></label>
-                    <input class="field__input score__input" type="number" id="<?= htmlspecialchars($inputId) ?>" name="<?= htmlspecialchars($ability['key']) ?>" min="1" max="30" value="<?= (int) $ability['score'] ?>">
-                    <p class="score__mod">Modifier <strong><?= sprintf('%+d', $ability['modifier']) ?></strong></p>
+                    <input
+                        class="field__input score__input"
+                        type="number"
+                        id="<?= htmlspecialchars($inputId) ?>"
+                        name="<?= htmlspecialchars($ability['key']) ?>"
+                        min="<?= (int) $builder['scoreMin'] ?>"
+                        max="<?= (int) $builder['scoreMax'] ?>"
+                        step="1"
+                        value="<?= (int) $ability['score'] ?>"
+                        data-ability="<?= htmlspecialchars($ability['key']) ?>"
+                        aria-describedby="<?= htmlspecialchars($inputId) ?>-mod"
+                    >
+                    <p class="score__mod" id="<?= htmlspecialchars($inputId) ?>-mod">Modifier <strong data-modifier-for="<?= htmlspecialchars($ability['key']) ?>"><?= sprintf('%+d', $ability['modifier']) ?></strong></p>
                 </li>
             <?php endforeach; ?>
         </ul>
@@ -70,15 +82,17 @@ $nextStep = $steps[$current] ?? null;
 
     <section class="panel">
         <h2 class="panel__title"><svg class="icon panel__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#heart"></use></svg> Summary</h2>
-        <dl class="builder__summary">
-            <div class="stat">
-                <dt class="stat__label">Hit Points</dt>
-                <dd class="stat__value"><?= (int) $builder['summary']['hitPoints'] ?></dd>
-            </div>
-            <div class="stat">
-                <dt class="stat__label">Passive Perception</dt>
-                <dd class="stat__value"><?= (int) $builder['summary']['passivePerception'] ?></dd>
-            </div>
+        <dl class="builder__summary" aria-live="polite">
+            <?php foreach ($builder['summary'] as $item): ?>
+                <div class="stat">
+                    <dt class="stat__label"><?= htmlspecialchars($item['label']) ?></dt>
+                    <dd
+                        class="stat__value"
+                        data-derived-from="<?= htmlspecialchars($item['ability']) ?>"
+                        data-base="<?= (int) $item['base'] ?>"
+                    ><?= (int) $item['value'] ?></dd>
+                </div>
+            <?php endforeach; ?>
         </dl>
     </section>
 

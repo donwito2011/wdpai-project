@@ -53,6 +53,7 @@ final class CharacterController extends AppController
         }
 
         $hitDieMax = 10;
+        $passivePerceptionBase = 10;
 
         return [
             'character' => ['name' => 'Kaelen Vance', 'race' => 'Human', 'class' => 'Fighter'],
@@ -66,11 +67,25 @@ final class CharacterController extends AppController
             ],
             'selectedMethod' => 'standard',
             'standardArray' => [15, 14, 13, 12, 10, 8],
+            // Allowed range for a single ability score in the builder.
+            'scoreMin' => 8,
+            'scoreMax' => 20,
             'abilities' => $abilities,
+            // Each summary value = base + modifier of one ability; the browser recalculates it live.
             'summary' => [
                 // Level 1: maximum of the class hit die + CON modifier.
-                'hitPoints' => $hitDieMax + $this->abilityModifier($scores['con']['score']),
-                'passivePerception' => 10 + $this->abilityModifier($scores['wis']['score']),
+                [
+                    'label' => 'Hit Points',
+                    'base' => $hitDieMax,
+                    'ability' => 'con',
+                    'value' => $hitDieMax + $this->abilityModifier($scores['con']['score']),
+                ],
+                [
+                    'label' => 'Passive Perception',
+                    'base' => $passivePerceptionBase,
+                    'ability' => 'wis',
+                    'value' => $passivePerceptionBase + $this->abilityModifier($scores['wis']['score']),
+                ],
             ],
         ];
     }
