@@ -11,6 +11,7 @@
 
   --color-brand: #9b111e;
   --color-brand-strong: #7a0d17;
+  --color-brand-soft: #fbe9eb;
   --color-text: #1c1b1f;
   --color-muted: #5f4b4e;
   --color-placeholder: #9a8f92;
@@ -42,6 +43,7 @@ html[data-theme="dark"] {
 
   --color-brand: #e0404f;
   --color-brand-strong: #f0606d;
+  --color-brand-soft: #3a1f25;
   --color-text: #f4f2f6;
   --color-muted: #c2b6b9;
   --color-placeholder: #8c8388;
@@ -142,11 +144,39 @@ input:focus-visible {
   background-color: var(--color-surface-muted);
 }
 
+.button--secondary:hover {
+  background-color: var(--color-border);
+  opacity: 1;
+}
+
+/* Compact button for toolbars and cards (not full width). */
+.button--small {
+  width: auto;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
 .button--pill {
   width: auto;
   min-height: 2.5rem;
   border-radius: var(--radius-pill);
   font-weight: 400;
+}
+
+/* Icons (Lucide sprite: public/assets/icons/sprite.svg) ---------------------- */
+
+/* Decorative inline icon; size follows the font, colour follows the text. */
+.icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.25em;
 }
 
 /* Form fields ------------------------------------------------------------- */
