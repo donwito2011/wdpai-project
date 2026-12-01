@@ -13,6 +13,13 @@ final class CharacterController extends AppController
         ]);
     }
 
+    public function create(): void
+    {
+        $this->render('characters/create', [
+            'pageTitle' => 'Hero Builder',
+        ]);
+    }
+
     public function show(int $id): void
     {
         $this->render('characters/show', [

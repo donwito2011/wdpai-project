@@ -16,6 +16,7 @@ $routing = new Routing();
 $routing->get('/projects', ProjectController::class, 'index');
 $routing->get('/projects/{id}', ProjectController::class, 'show');
 $routing->get('/characters', CharacterController::class, 'index');
+$routing->get('/characters/create', CharacterController::class, 'create');
 $routing->get('/characters/{id}', CharacterController::class, 'show');
 $routing->get('/settings', SettingsController::class, 'index');
 $routing->get('/login', SecurityController::class, 'login');
