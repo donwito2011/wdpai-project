@@ -29,14 +29,13 @@ Bez frameworków i zewnętrznych bibliotek.
 - `src/Routing.php` — router (`App\Routing`), `{id}` przyjmuje tylko cyfry.
 - `src/controllers/` — kontrolery (`App\Controller`), dziedziczą po `AppController`.
 - `public/views/<obszar>/<akcja>.html.php` — widoki, np. `characters/show` (tylko treść strony).
-- `public/views/layouts/` — rama dokumentu: `app` (sidebar + `<main>`) i `blank` (bez sidebaru, np. Login, 404).
+- `public/views/layouts/` — rama dokumentu: `app` (sidebar + `<main>`) i `blank` (bez sidebaru: Login, Register, 404).
 - `public/views/partials/` — fragmenty dołączane przez layouty: `sidebar.html.php`, `theme.html.php`.
 - `public/css/style.css` — globalny arkusz (każda strona): tokeny i motywy, reset, base, komponenty
   (`.button`, `.field`, `.checkbox`, `.divider`), layouty.
 - `public/css/sidebar.css` — style sidebaru, ładowane przez layout `app`.
 - `public/css/views/<obszar>.css` — style konkretnych widoków, np. `auth.css`, `error.css`.
 - `public/js/` — skrypty dołączane w layoutach z `defer`, np. `theme.js` (przełącznik motywu w Settings).
-- `ProjectController` i widoki `project`/`projects` to przykład z laboratorium — nie rozbudowuj ich.
 
 ## Konwencje kodu
 
@@ -47,7 +46,6 @@ Bez frameworków i zewnętrznych bibliotek.
 - `render($template, $variables, $layout = 'app')` renderuje widok do `$content` i wstawia go w layout.
   Widok zawiera tylko treść — bez `<!doctype>`, `<head>`, `<body>`, sidebaru ani `<main>` (w layoucie `app`).
   Wspólne elementy (`<head>`, CSS, skrypty, sidebar) dodawaj w layoucie, nie w widokach.
-  `$layout = null` — widok bez layoutu (tylko widoki z laboratorium: `home`, `project`, `projects`).
 - Kontroler przygotowuje dane, widok je tylko wyświetla.
 - Dane w HTML zawsze przez `htmlspecialchars()`, liczby przez `(int)`.
 - CSS: tokeny w `:root` (nazwy wg roli, np. `--color-brand`), klasy w stylu BEM,
@@ -62,7 +60,7 @@ Bez frameworków i zewnętrznych bibliotek.
 - Widoki to proste, semantyczne wireframe'y — nie kopia 1:1 desktopowego PNG.
   Uwzględniaj tylko treść obecną także w wersji mobilnej ekranu.
 - Sidebar (na podstawie desktopowego prototypu) jest w `partials/sidebar.html.php` i dołącza go
-  tylko layout `app`. Ekrany aplikacji używają `app`, Login i 404 — `blank`.
+  tylko layout `app`. Ekrany aplikacji używają `app`, Login, Register i 404 — `blank`.
 - Sidebar jest statyczny: bez zmiennych PHP i bez wyróżniania aktywnej pozycji.
 - Motyw: `partials/theme.html.php` (w `<head>` layoutów, przed CSS) ustawia `data-theme` na `<html>`
   z `localStorage` lub `prefers-color-scheme`. `public/js/theme.js` obsługuje radio Light / Dark / System
@@ -88,7 +86,8 @@ Bez frameworków i zewnętrznych bibliotek.
 ## Uruchamianie i weryfikacja
 
 - Start / przebudowa: `docker compose up --build -d`
-- Po zmianie `composer.json`: `docker compose exec php composer dump-autoload`
+- Po świeżym klonie i po zmianie `composer.json`: `docker compose exec php composer dump-autoload`
+  (`vendor/` nie jest w repozytorium).
 - Składnia: `docker compose exec -T php php -l <ścieżka/do/pliku.php>`
 - Zmiany w PHP i widokach działają od razu (wolumen). `nginx.conf` i Dockerfile wymagają `--build`.
 - Zadanie jest gotowe, gdy: `php -l` przechodzi, nowa trasa zwraca 200,
@@ -96,7 +95,8 @@ Bez frameworków i zewnętrznych bibliotek.
 
 ## Git
 
-- Praca na branchach `feature/...`, `fix/...`, `docs/...`; do `main` tylko przez Pull Request
+- Praca na branchach `feature/...` (nowa funkcja), `fix/...` (błąd), `refactor/...` (zmiana struktury kodu),
+  `chore/...` (konfiguracja, porządki), `docs/...` (dokumentacja); do `main` tylko przez Pull Request
   z opcją „Create a merge commit”. Bez squasha i bez `push --force` na `main`.
 - Małe, logiczne commity z prefiksem: `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `test:`.
 - Nie commituj i nie pushuj bez wyraźnej prośby.
