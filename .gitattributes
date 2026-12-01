@@ -1,0 +1,14 @@
+# Normalize line endings: LF in the repository and in the working tree on every OS.
+# Overrides a local core.autocrlf setting, so diffs do not show CRLF/LF noise.
+* text=auto eol=lf
+
+# Binary files: never convert.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
