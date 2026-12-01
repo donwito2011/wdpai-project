@@ -1,66 +1,73 @@
-    <h1><?= htmlspecialchars($pageTitle) ?></h1>
+<?php
+$stylesheets = ['/css/views/settings.css'];
 
-    <section aria-label="Profile">
-        <img src="" alt="Profile picture">
-        <h2><?= htmlspecialchars($username) ?></h2>
-        <p><?= htmlspecialchars($email) ?></p>
-        <button type="button">Edit profile</button>
+$initial = mb_strtoupper(mb_substr($user['username'], 0, 1));
+?>
+
+<div class="settings">
+    <h1 class="settings__title"><?= htmlspecialchars($pageTitle) ?></h1>
+
+    <section class="panel profile" aria-label="Profile">
+        <span class="profile__avatar" aria-hidden="true"><?= htmlspecialchars($initial) ?></span>
+        <div class="profile__info">
+            <h2 class="profile__name"><?= htmlspecialchars($user['username']) ?></h2>
+            <p class="profile__email"><?= htmlspecialchars($user['email']) ?></p>
+        </div>
+        <button class="button button--secondary button--small" type="button">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pencil"></use></svg>
+            Edit profile
+        </button>
     </section>
 
-    <section>
-        <h2>Interface &amp; Rolls</h2>
+    <section class="panel">
+        <h2 class="panel__title"><svg class="icon panel__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#palette"></use></svg> Appearance</h2>
 
-        <fieldset>
-            <legend>Appearance Theme</legend>
-            <label><input type="radio" name="theme" value="light"> Light</label>
-            <label><input type="radio" name="theme" value="dark"> Dark</label>
-            <label><input type="radio" name="theme" value="system"> System</label>
+        <fieldset class="segmented">
+            <legend class="visually-hidden">Theme</legend>
+            <label class="segmented__option">
+                <input class="segmented__input" type="radio" name="theme" value="light">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sun"></use></svg>
+                Light
+            </label>
+            <label class="segmented__option">
+                <input class="segmented__input" type="radio" name="theme" value="dark">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"></use></svg>
+                Dark
+            </label>
+            <label class="segmented__option">
+                <input class="segmented__input" type="radio" name="theme" value="system">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#monitor"></use></svg>
+                System
+            </label>
         </fieldset>
-
-        <label>
-            <input type="checkbox" name="compact-view">
-            Compact Sheet View
-        </label>
-        <p>Dense numerical ledgers instead of card spreads.</p>
-
-        <label>
-            <input type="checkbox" name="dice-animations" checked>
-            Dice Roll Animations
-        </label>
-        <p>Simulate 3D physical polyhedrals over quick ledger results.</p>
-
-        <label>
-            <input type="checkbox" name="auto-modifiers" checked>
-            Auto-Calculate Modifiers
-        </label>
-        <p>Dynamically recompute skills &amp; saves upon ability shifts.</p>
     </section>
 
-    <section>
-        <h2>Compendium &amp; Rules</h2>
-
-        <label for="ruleset">Active Ruleset</label>
-        <select id="ruleset" name="ruleset">
-            <option>D&amp;D 5e SRD 5.1 (Standard Open Game)</option>
-        </select>
-
-        <a href="#">Manage Homebrew &amp; Expansions</a>
-        <p>3 active tomes &amp; 14 custom spells</p>
+    <section class="panel">
+        <h2 class="panel__title"><svg class="icon panel__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#download"></use></svg> Data</h2>
+        <div class="setting-row">
+            <p class="setting-row__text">Download all your characters as a single file.</p>
+            <button class="button button--secondary button--small" type="button">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#download"></use></svg>
+                Export characters
+            </button>
+        </div>
     </section>
 
-    <section>
-        <h2>Data &amp; Vault</h2>
-        <p>Synced 2m ago</p>
-        <p>Offline Storage Footprint: 12.4 MB</p>
-        <button type="button">Export All Characters (JSON / PDF)</button>
+    <section class="panel">
+        <h2 class="panel__title"><svg class="icon panel__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-round"></use></svg> Account</h2>
+        <div class="setting-row">
+            <p class="setting-row__text">Sign out of Character Vault on this device.</p>
+            <a class="button button--secondary button--small" href="/logout">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"></use></svg>
+                Log out
+            </a>
+        </div>
+        <div class="setting-row">
+            <p class="setting-row__text">Permanently delete your account and all characters.</p>
+            <button class="button button--danger button--small" type="button">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trash-2"></use></svg>
+                Delete account
+            </button>
+        </div>
     </section>
-
-    <section>
-        <h2>Account</h2>
-        <a href="/logout">Log Out</a>
-        <button type="button">Delete Account</button>
-    </section>
-
-<footer>
-    <p>Character Vault v1.0</p>
-</footer>
+</div>

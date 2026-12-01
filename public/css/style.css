@@ -149,6 +149,19 @@ input:focus-visible {
   opacity: 1;
 }
 
+/* Destructive action: outlined so it stays readable in both themes. */
+.button--danger {
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  background-color: transparent;
+}
+
+.button--danger:hover {
+  color: var(--color-on-brand);
+  background-color: var(--color-danger);
+  opacity: 1;
+}
+
 /* Compact button for toolbars and cards (not full width). */
 .button--small {
   width: auto;
@@ -162,6 +175,47 @@ input:focus-visible {
   min-height: 2.5rem;
   border-radius: var(--radius-pill);
   font-weight: 400;
+}
+
+/* Panel: card for a page section (title, optional meta text, content) ----- */
+
+.panel {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.panel__icon {
+  color: var(--color-brand);
+}
+
+.panel__meta {
+  flex: none;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-muted);
 }
 
 /* Icons (Lucide sprite: public/assets/icons/sprite.svg) ---------------------- */
