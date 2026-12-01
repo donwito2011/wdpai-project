@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Controller\CharacterController;
 use App\Controller\DefaultController;
 use App\Controller\ProjectController;
 use App\Routing;
@@ -12,6 +13,8 @@ $routing = new Routing();
 
 $routing->get('/projects', ProjectController::class, 'index');
 $routing->get('/projects/{id}', ProjectController::class, 'show');
+$routing->get('/characters', CharacterController::class, 'index');
+$routing->get('/characters/{id}', CharacterController::class, 'show');
 $routing->get('/', DefaultController::class, 'index');
 
 $routeFound = $routing->dispatch(
