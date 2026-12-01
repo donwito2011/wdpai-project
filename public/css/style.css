@@ -228,51 +228,7 @@ input:focus-visible {
   border-top: 1px solid var(--color-border);
 }
 
-/* ==========================================================================
-   4. Login view
-   ========================================================================== */
-
-.auth {
-  display: grid;
-  gap: var(--space-3);
-  justify-items: center;
-  width: min(100% - 2rem, 26rem);
-  margin-inline: auto;
-  padding-block: var(--space-4);
-}
-
-.auth__header {
-  text-align: center;
-}
-
-.auth__title {
-  margin: 0;
-  font-size: clamp(2rem, 8vw, 2.5rem);
-}
-
-.auth__tagline {
-  margin: 0;
-  color: var(--color-muted);
-}
-
-.auth-card {
-  display: grid;
-  gap: var(--space-2);
-  width: 100%;
-  padding: var(--space-3);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow);
-}
-
-.auth-card__options {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-1);
-  flex-wrap: wrap;
-  margin: 0;
-}
+/* Checkbox ---------------------------------------------------------------- */
 
 .checkbox {
   display: flex;
@@ -287,93 +243,11 @@ input:focus-visible {
   accent-color: var(--color-brand);
 }
 
-.auth__switch {
-  margin: 0;
-  text-align: center;
-  color: var(--color-muted);
-}
-
-.divider--auth {
-  width: 100%;
-}
-
-/* Desktop: the whole login becomes one centered card (as in the prototype) */
-@media (min-width: 48rem) {
-  .auth {
-    width: 32rem;
-    padding: var(--space-4);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-surface);
-    box-shadow: var(--shadow);
-  }
-
-  .auth-card {
-    padding: 0;
-    box-shadow: none;
-  }
-}
-
 /* ==========================================================================
-   5. Error view (404)
+   4. Layouts
    ========================================================================== */
 
-/* Blank layout (login, 404): content centered on the page */
-.page-centered {
-  display: grid;
-  align-content: center;
-  min-height: 100vh;
-}
-
-.error {
-  display: grid;
-  gap: var(--space-2);
-  width: min(100% - 2rem, 26rem);
-  margin-inline: auto;
-  padding: var(--space-3);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow);
-}
-
-.error__code {
-  margin: 0;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--color-brand);
-}
-
-.error__title {
-  margin: 0;
-  font-size: clamp(1.75rem, 7vw, 2.25rem);
-}
-
-.error__text {
-  margin: 0;
-  color: var(--color-muted);
-}
-
-.error__actions {
-  display: grid;
-  gap: var(--space-1);
-  margin-top: var(--space-1);
-}
-
-@media (min-width: 48rem) {
-  .error {
-    width: 32rem;
-    padding: var(--space-4);
-  }
-
-  .error__actions {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* ==========================================================================
-   6. App layout & sidebar
-   ========================================================================== */
-
+/* App layout (layouts/app): sidebar column + main content */
 .app {
   display: grid;
   grid-template-columns: 17rem 1fr;
@@ -384,6 +258,17 @@ input:focus-visible {
   min-width: 0;
   padding: var(--space-4);
 }
+
+/* Blank layout (layouts/blank: login, register, 404): content centered on the page */
+.page-centered {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   5. Sidebar (partials/sidebar)
+   ========================================================================== */
 
 .sidebar {
   position: sticky;
@@ -504,4 +389,126 @@ input:focus-visible {
 
 .sidebar__logout {
   font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   6. Auth views (login, register)
+   ========================================================================== */
+
+.auth {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  width: min(100% - 2rem, 26rem);
+  margin-inline: auto;
+  padding-block: var(--space-4);
+}
+
+.auth__header {
+  text-align: center;
+}
+
+.auth__title {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 2.5rem);
+}
+
+.auth__tagline {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.auth-card {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.auth-card__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.auth__switch {
+  margin: 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.divider--auth {
+  width: 100%;
+}
+
+/* Desktop: the whole auth page becomes one centered card (as in the prototype) */
+@media (min-width: 48rem) {
+  .auth {
+    width: 32rem;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+
+  .auth-card {
+    padding: 0;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   7. Error view (404)
+   ========================================================================== */
+
+.error {
+  display: grid;
+  gap: var(--space-2);
+  width: min(100% - 2rem, 26rem);
+  margin-inline: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.error__code {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-brand);
+}
+
+.error__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+}
+
+.error__text {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.error__actions {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 48rem) {
+  .error {
+    width: 32rem;
+    padding: var(--space-4);
+  }
+
+  .error__actions {
+    grid-template-columns: 1fr 1fr;
+  }
 }
