@@ -8,6 +8,26 @@ abstract class AppController
 {
     private const VIEWS_PATH = '/public/views/';
 
+    protected function isGet(): bool
+    {
+        return ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET';
+    }
+
+    protected function isPost(): bool
+    {
+        return ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
+    }
+
+    /**
+     * Redirects after a successful POST (POST → redirect → GET).
+     * 303 See Other makes the browser follow up with GET, so a refresh does not resend the form.
+     */
+    protected function redirect(string $path): never
+    {
+        header('Location: ' . $path, true, 303);
+        exit;
+    }
+
     /**
      * Renders a view inside a layout from public/views/layouts/.
      * The view output is available in the layout as $content.

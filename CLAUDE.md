@@ -62,8 +62,20 @@ Bez frameworków i zewnętrznych bibliotek.
   z `localStorage` lub `prefers-color-scheme`. `public/js/theme.js` obsługuje radio Light / Dark / System
   w Settings (System usuwa zapisany wybór). Kolory tylko przez tokeny, z wartością w obu motywach.
 - Bez górnego paska i dolnej nawigacji mobilnej.
-- Na razie bez POST i obsługi formularzy po stronie serwera: przyciski `type="button"`, bez `<form method="post">`.
-  JavaScript tylko do zachowań interfejsu objętych bieżącym etapem (np. motyw), bez logiki aplikacji.
+- Formularze (etap GET/POST, jeszcze bez bazy danych):
+  - Formularz wysyłający dane to `<form method="post" action="/...">` z przyciskiem `type="submit"`.
+    Każde pole ma `name`, a `<label for>` wskazuje jego `id`; nazwy pól spójne w widoku i kontrolerze.
+  - Ten sam adres ma trasę GET (wyświetlenie) i POST (obsługa) wskazującą tę samą akcję kontrolera;
+    akcja rozróżnia je przez `isGet()` / `isPost()` z `AppController`.
+  - Dane z `$_POST` waliduj po stronie serwera (`trim`, wymagane pola, format e-maila itp.).
+    Przy błędzie renderuj formularz ponownie z komunikatami i wcześniej wpisanymi wartościami
+    (nigdy hasła), escapowanymi przez `htmlspecialchars()`.
+  - Po poprawnym POST przekieruj (wzorzec POST → redirect → GET), nie renderuj widoku z odpowiedzi POST.
+  - Bez `var_dump()` / `print_r()` w kodzie aplikacji.
+  - Do czasu bazy danych nie ma prawdziwego logowania, rejestracji ani zapisu — tylko odbiór i walidacja danych.
+    Formularze CRUD (np. Create Character) czekają na etap z PostgreSQL.
+- Przyciski, które niczego nie wysyłają, mają `type="button"`. JavaScript tylko do zachowań interfejsu
+  objętych bieżącym etapem (np. motyw), bez logiki aplikacji; dynamiczna walidacja w JS to osobny, późniejszy etap.
 - Na razie bez obrazków (`<img>`, logotypy, ikony).
 - Nowe widoki dodawaj pojedynczo i czekaj na akceptację przed następnym.
 
