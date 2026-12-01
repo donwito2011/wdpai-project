@@ -1,9 +1,14 @@
-<?php $stylesheets = ['/css/views/characters.css']; ?>
+<?php
+$stylesheets = ['/css/views/characters.css'];
+
+$characterTotal = array_sum(array_map(static fn (array $folder): int => count($folder['characters']), $folders));
+$plural = static fn (int $count, string $word): string => $count . ' ' . $word . ($count === 1 ? '' : 's');
+?>
 
 <div class="folders">
     <header class="folders__header">
         <h1 class="folders__title"><?= htmlspecialchars($pageTitle) ?></h1>
-        <p class="folders__summary">4 folders • 8 characters</p>
+        <p class="folders__summary"><?= htmlspecialchars($plural(count($folders), 'folder')) ?> • <?= htmlspecialchars($plural($characterTotal, 'character')) ?></p>
     </header>
 
     <div class="folders__toolbar">
@@ -26,112 +31,29 @@
     </div>
 
     <ul class="folder-list">
-        <li>
-            <details class="folder" open>
-                <summary class="folder__summary">
-                    <svg class="icon folder__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg>
-                    <span class="folder__name">Curse of Strahd</span>
-                    <span class="folder__count">3 characters</span>
-                    <svg class="icon folder__chevron" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"></use></svg>
-                </summary>
-                <ul class="roster">
-                    <li>
-                        <a class="hero" href="/characters/1">
-                            <span class="hero__level">L5</span>
-                            <span class="hero__name">Valeros Thorn</span>
-                            <span class="hero__details">Human • Fighter</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="hero" href="/characters/2">
-                            <span class="hero__level">L5</span>
-                            <span class="hero__name">Aeloria Vane</span>
-                            <span class="hero__details">High Elf • Wizard</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="hero" href="/characters/3">
-                            <span class="hero__level">L5</span>
-                            <span class="hero__name">Kaelen Voss</span>
-                            <span class="hero__details">Human • Paladin</span>
-                        </a>
-                    </li>
-                </ul>
-            </details>
-        </li>
+        <?php foreach ($folders as $folder): ?>
+            <li>
+                <details class="folder"<?= $folder['open'] ? ' open' : '' ?>>
+                    <summary class="folder__summary">
+                        <svg class="icon folder__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg>
+                        <span class="folder__name"><?= htmlspecialchars($folder['name']) ?></span>
+                        <span class="folder__count"><?= htmlspecialchars($plural(count($folder['characters']), 'character')) ?></span>
+                        <svg class="icon folder__chevron" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"></use></svg>
+                    </summary>
 
-        <li>
-            <details class="folder" open>
-                <summary class="folder__summary">
-                    <svg class="icon folder__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg>
-                    <span class="folder__name">Waterdeep: Dragon Heist</span>
-                    <span class="folder__count">1 character</span>
-                    <svg class="icon folder__chevron" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"></use></svg>
-                </summary>
-                <ul class="roster">
-                    <li>
-                        <a class="hero" href="/characters/4">
-                            <span class="hero__level">L3</span>
-                            <span class="hero__name">Bimble Nackle</span>
-                            <span class="hero__details">Forest Gnome • Rogue</span>
-                        </a>
-                    </li>
-                </ul>
-            </details>
-        </li>
-
-        <li>
-            <details class="folder">
-                <summary class="folder__summary">
-                    <svg class="icon folder__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg>
-                    <span class="folder__name">One-Shots</span>
-                    <span class="folder__count">3 characters</span>
-                    <svg class="icon folder__chevron" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"></use></svg>
-                </summary>
-                <ul class="roster">
-                    <li>
-                        <a class="hero" href="/characters/5">
-                            <span class="hero__level">L3</span>
-                            <span class="hero__name">Doran Ironfist</span>
-                            <span class="hero__details">Hill Dwarf • Cleric</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="hero" href="/characters/6">
-                            <span class="hero__level">L4</span>
-                            <span class="hero__name">Nyx</span>
-                            <span class="hero__details">Tabaxi • Rogue</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="hero" href="/characters/7">
-                            <span class="hero__level">L2</span>
-                            <span class="hero__name">Old Tom Brambles</span>
-                            <span class="hero__details">Human • Bard</span>
-                        </a>
-                    </li>
-                </ul>
-            </details>
-        </li>
-
-        <li>
-            <details class="folder" open>
-                <summary class="folder__summary">
-                    <svg class="icon folder__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"></use></svg>
-                    <span class="folder__name">Drafts</span>
-                    <span class="folder__count">1 character</span>
-                    <svg class="icon folder__chevron" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"></use></svg>
-                </summary>
-                <ul class="roster">
-                    <li>
-                        <a class="hero" href="/characters/8">
-                            <span class="hero__level">L1</span>
-                            <span class="hero__name">Malakar</span>
-                            <span class="hero__details">Tiefling • Warlock</span>
-                        </a>
-                    </li>
-                </ul>
-            </details>
-        </li>
+                    <ul class="roster">
+                        <?php foreach ($folder['characters'] as $hero): ?>
+                            <li>
+                                <a class="hero" href="/characters/<?= (int) $hero['id'] ?>">
+                                    <span class="hero__level">L<?= (int) $hero['level'] ?></span>
+                                    <span class="hero__name"><?= htmlspecialchars($hero['name']) ?></span>
+                                    <span class="hero__details"><?= htmlspecialchars($hero['race']) ?> • <?= htmlspecialchars($hero['class']) ?></span>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </details>
+            </li>
+        <?php endforeach; ?>
     </ul>
 </div>
