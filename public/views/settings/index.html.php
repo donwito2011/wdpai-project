@@ -14,7 +14,7 @@
             <legend>Appearance Theme</legend>
             <label><input type="radio" name="theme" value="light"> Light</label>
             <label><input type="radio" name="theme" value="dark"> Dark</label>
-            <label><input type="radio" name="theme" value="system" checked> System</label>
+            <label><input type="radio" name="theme" value="system"> System</label>
         </fieldset>
 
         <label>
