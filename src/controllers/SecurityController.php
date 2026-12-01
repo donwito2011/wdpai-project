@@ -10,6 +10,6 @@ final class SecurityController extends AppController
     {
         $this->render('auth/login', [
             'pageTitle' => 'Log In',
-        ]);
+        ], 'blank');
     }
 }

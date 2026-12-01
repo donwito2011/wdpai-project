@@ -8,9 +8,19 @@ Prototyp ekranów: `.figma/Character Vault/` (PNG desktop + mobile, tylko do odc
 Prototyp to szkic, nie specyfikacja — nie odwzorowujemy go 1:1. Pomijaj ozdobne i fabularne
 dopiski (podtytuły, statusy, „lore”), jeśli nie niosą funkcji.
 
+## Sposób pracy
+
+Projekt rozwijamy warstwami („wide”), nie pionowymi wycinkami („tall slice”).
+Każdy etap obejmuje jedną technologię lub jeden rodzaj zmian w całej aplikacji naraz —
+np. HTML wszystkich ekranów → prosty CSS → rozbudowany CSS i motywy → baza danych → CRUD —
+zamiast od razu w pełni działającej jednej funkcji (np. kompletnego logowania).
+
+Ograniczenia w „Zasadach bieżącego etapu” to granice zakresu na teraz, a nie twarde zakazy.
+Jeśli zadanie wymaga wyjścia poza nie, zaproponuj to i zapytaj, zamiast robić to po cichu.
+
 ## Stack
 
-PHP 8.3 (FPM), Nginx, Docker Compose, Composer (tylko autoload PSR-4).
+PHP 8.3 (FPM), Nginx, Docker Compose, Composer (tylko autoload PSR-4), JavaScript bez bibliotek.
 Bez frameworków i zewnętrznych bibliotek.
 
 ## Struktura
@@ -18,9 +28,11 @@ Bez frameworków i zewnętrznych bibliotek.
 - `public/index.php` — front controller; tu rejestrujemy wszystkie trasy.
 - `src/Routing.php` — router (`App\Routing`), `{id}` przyjmuje tylko cyfry.
 - `src/controllers/` — kontrolery (`App\Controller`), dziedziczą po `AppController`.
-- `public/views/<obszar>/<akcja>.html.php` — widoki, np. `characters/show`.
-- `public/views/partials/` — fragmenty wspólne dla wielu widoków, np. `sidebar.html.php`.
+- `public/views/<obszar>/<akcja>.html.php` — widoki, np. `characters/show` (tylko treść strony).
+- `public/views/layouts/` — rama dokumentu: `app` (sidebar + `<main>`) i `blank` (bez sidebaru, np. Login, 404).
+- `public/views/partials/` — fragmenty dołączane przez layouty: `sidebar.html.php`, `theme.html.php`.
 - `public/css/style.css` — jeden wspólny arkusz.
+- `public/js/` — skrypty dołączane w layoutach z `defer`, np. `theme.js` (przełącznik motywu w Settings).
 - `ProjectController` i widoki `project`/`projects` to przykład z laboratorium — nie rozbudowuj ich.
 
 ## Konwencje kodu
@@ -29,6 +41,10 @@ Bez frameworków i zewnętrznych bibliotek.
 - Jedyne `require_once` w kodzie to `vendor/autoload.php` w `public/index.php`.
 - Nowa strona = metoda kontrolera + trasa w `public/index.php` + widok w folderze obszaru.
   Folder widoku odpowiada kontrolerowi, nazwa pliku — akcji (`render('characters/index')`).
+- `render($template, $variables, $layout = 'app')` renderuje widok do `$content` i wstawia go w layout.
+  Widok zawiera tylko treść — bez `<!doctype>`, `<head>`, `<body>`, sidebaru ani `<main>` (w layoucie `app`).
+  Wspólne elementy (`<head>`, CSS, skrypty, sidebar) dodawaj w layoucie, nie w widokach.
+  `$layout = null` — widok bez layoutu (tylko widoki z laboratorium: `home`, `project`, `projects`).
 - Kontroler przygotowuje dane, widok je tylko wyświetla.
 - Dane w HTML zawsze przez `htmlspecialchars()`, liczby przez `(int)`.
 - CSS: tokeny w `:root` (nazwy wg roli, np. `--color-brand`), klasy w stylu BEM,
@@ -39,14 +55,15 @@ Bez frameworków i zewnętrznych bibliotek.
 
 - Widoki to proste, semantyczne wireframe'y — nie kopia 1:1 desktopowego PNG.
   Uwzględniaj tylko treść obecną także w wersji mobilnej ekranu.
-- Sidebar (na podstawie desktopowego prototypu) istnieje wyłącznie jako partial
-  `public/views/partials/sidebar.html.php` — nie kopiuj jego HTML do widoków.
-  Dołączaj go w widokach aplikacji tuż po `<body class="app">`:
-  `<?php require __DIR__ . '/../partials/sidebar.html.php'; ?>`, a treść widoku w `<main class="app__content">`.
-  Nie dołączaj go do Login, 404 ani widoków z laboratorium (`home`, `project`, `projects`).
+- Sidebar (na podstawie desktopowego prototypu) jest w `partials/sidebar.html.php` i dołącza go
+  tylko layout `app`. Ekrany aplikacji używają `app`, Login i 404 — `blank`.
 - Sidebar jest statyczny: bez zmiennych PHP i bez wyróżniania aktywnej pozycji.
+- Motyw: `partials/theme.html.php` (w `<head>` layoutów, przed CSS) ustawia `data-theme` na `<html>`
+  z `localStorage` lub `prefers-color-scheme`. `public/js/theme.js` obsługuje radio Light / Dark / System
+  w Settings (System usuwa zapisany wybór). Kolory tylko przez tokeny, z wartością w obu motywach.
 - Bez górnego paska i dolnej nawigacji mobilnej.
-- Na razie bez POST, obsługi formularzy i logiki: przyciski `type="button"`, bez `<form method="post">`.
+- Na razie bez POST i obsługi formularzy po stronie serwera: przyciski `type="button"`, bez `<form method="post">`.
+  JavaScript tylko do zachowań interfejsu objętych bieżącym etapem (np. motyw), bez logiki aplikacji.
 - Na razie bez obrazków (`<img>`, logotypy, ikony).
 - Nowe widoki dodawaj pojedynczo i czekaj na akceptację przed następnym.
 

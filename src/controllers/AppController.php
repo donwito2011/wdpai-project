@@ -6,15 +6,48 @@ namespace App\Controller;
 
 abstract class AppController
 {
-    protected function render(string $template, array $variables = []): void
-    {
-        $templatePath = dirname(__DIR__, 2) . '/public/views/' . $template . '.html.php';
+    private const VIEWS_PATH = '/public/views/';
 
-        if (!is_file($templatePath)) {
+    /**
+     * Renders a view inside a layout from public/views/layouts/.
+     * The view output is available in the layout as $content.
+     * Pass $layout = null to render the view on its own (full HTML document).
+     */
+    protected function render(string $template, array $variables = [], ?string $layout = 'app'): void
+    {
+        $templatePath = $this->viewPath($template);
+
+        extract($variables, EXTR_SKIP);
+
+        if ($layout === null) {
+            require $templatePath;
+            return;
+        }
+
+        $layoutPath = $this->viewPath('layouts/' . $layout);
+
+        ob_start();
+
+        try {
+            require $templatePath;
+        } catch (\Throwable $exception) {
+            ob_end_clean();
+            throw $exception;
+        }
+
+        $content = ob_get_clean();
+
+        require $layoutPath;
+    }
+
+    private function viewPath(string $template): string
+    {
+        $path = dirname(__DIR__, 2) . self::VIEWS_PATH . $template . '.html.php';
+
+        if (!is_file($path)) {
             throw new \RuntimeException('View not found: ' . $template);
         }
 
-        extract($variables, EXTR_SKIP);
-        require $templatePath;
+        return $path;
     }
 }
