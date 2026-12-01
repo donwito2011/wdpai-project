@@ -6,6 +6,8 @@
     <title><?= htmlspecialchars($pageTitle) ?> — Character Vault</title>
 </head>
 <body>
+    <?php require __DIR__ . '/../partials/sidebar.html.php'; ?>
+
     <main>
         <h1><?= htmlspecialchars($pageTitle) ?></h1>
 
