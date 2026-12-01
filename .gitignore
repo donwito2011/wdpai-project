@@ -2,6 +2,6 @@
 .idea/
 .vscode/
 .DS_Store
-vendor/
+/vendor/
 node_modules/
 docker/data/
