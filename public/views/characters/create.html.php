@@ -1,55 +1,55 @@
-<?php $stylesheets = ['/css/views/characters.css']; ?>
+<?php
+$stylesheets = ['/css/views/characters.css'];
+
+$steps = $builder['steps'];
+$current = (int) $builder['currentStep'];
+$previousStep = $steps[$current - 2] ?? null;
+$nextStep = $steps[$current] ?? null;
+?>
 
 <div class="builder">
     <header class="builder__header">
-        <p class="builder__step">Step 3 of 5</p>
-        <h1 class="builder__title">Ability Scores</h1>
-        <p class="builder__hero">Kaelen Vance • Human Fighter</p>
+        <p class="builder__step">Step <?= $current ?> of <?= count($steps) ?></p>
+        <h1 class="builder__title"><?= htmlspecialchars($builder['stepTitle']) ?></h1>
+        <p class="builder__hero"><?= htmlspecialchars($builder['character']['name']) ?> • <?= htmlspecialchars($builder['character']['race']) ?> <?= htmlspecialchars($builder['character']['class']) ?></p>
 
         <ol class="stepper">
-            <li class="stepper__step stepper__step--done">
-                <span class="stepper__marker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"></use></svg></span>
-                Identity
-            </li>
-            <li class="stepper__step stepper__step--done">
-                <span class="stepper__marker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"></use></svg></span>
-                Origin
-            </li>
-            <li class="stepper__step stepper__step--current" aria-current="step">
-                <span class="stepper__marker">3</span>
-                Abilities
-            </li>
-            <li class="stepper__step">
-                <span class="stepper__marker">4</span>
-                Equipment
-            </li>
-            <li class="stepper__step">
-                <span class="stepper__marker">5</span>
-                Review
-            </li>
+            <?php foreach ($steps as $index => $label): ?>
+                <?php $number = $index + 1; ?>
+                <?php if ($number < $current): ?>
+                    <li class="stepper__step stepper__step--done">
+                        <span class="stepper__marker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"></use></svg></span>
+                        <?= htmlspecialchars($label) ?>
+                    </li>
+                <?php elseif ($number === $current): ?>
+                    <li class="stepper__step stepper__step--current" aria-current="step">
+                        <span class="stepper__marker"><?= $number ?></span>
+                        <?= htmlspecialchars($label) ?>
+                    </li>
+                <?php else: ?>
+                    <li class="stepper__step">
+                        <span class="stepper__marker"><?= $number ?></span>
+                        <?= htmlspecialchars($label) ?>
+                    </li>
+                <?php endif; ?>
+            <?php endforeach; ?>
         </ol>
     </header>
 
     <section class="panel">
         <header class="panel__header">
             <h2 class="panel__title"><svg class="icon panel__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#dices"></use></svg> Allocation Method</h2>
-            <p class="panel__meta">Standard array: 15, 14, 13, 12, 10, 8</p>
+            <p class="panel__meta">Standard array: <?= htmlspecialchars(implode(', ', $builder['standardArray'])) ?></p>
         </header>
 
         <fieldset class="segmented">
             <legend class="visually-hidden">Allocation method</legend>
-            <label class="segmented__option">
-                <input class="segmented__input" type="radio" name="method" value="standard" checked>
-                Standard Array
-            </label>
-            <label class="segmented__option">
-                <input class="segmented__input" type="radio" name="method" value="point-buy">
-                Point Buy
-            </label>
-            <label class="segmented__option">
-                <input class="segmented__input" type="radio" name="method" value="roll">
-                Roll 4d6
-            </label>
+            <?php foreach ($builder['methods'] as $method): ?>
+                <label class="segmented__option">
+                    <input class="segmented__input" type="radio" name="method" value="<?= htmlspecialchars($method['value']) ?>"<?= $method['value'] === $builder['selectedMethod'] ? ' checked' : '' ?>>
+                    <?= htmlspecialchars($method['label']) ?>
+                </label>
+            <?php endforeach; ?>
         </fieldset>
     </section>
 
@@ -57,36 +57,14 @@
         <h2 class="panel__title"><svg class="icon panel__icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#award"></use></svg> Ability Scores</h2>
 
         <ul class="score-grid">
-            <li class="score">
-                <label class="score__name" for="score-str">Strength</label>
-                <input class="field__input score__input" type="number" id="score-str" name="str" min="1" max="30" value="15">
-                <p class="score__mod">Modifier <strong>+2</strong></p>
-            </li>
-            <li class="score">
-                <label class="score__name" for="score-dex">Dexterity</label>
-                <input class="field__input score__input" type="number" id="score-dex" name="dex" min="1" max="30" value="13">
-                <p class="score__mod">Modifier <strong>+1</strong></p>
-            </li>
-            <li class="score">
-                <label class="score__name" for="score-con">Constitution</label>
-                <input class="field__input score__input" type="number" id="score-con" name="con" min="1" max="30" value="14">
-                <p class="score__mod">Modifier <strong>+2</strong></p>
-            </li>
-            <li class="score">
-                <label class="score__name" for="score-int">Intelligence</label>
-                <input class="field__input score__input" type="number" id="score-int" name="int" min="1" max="30" value="10">
-                <p class="score__mod">Modifier <strong>+0</strong></p>
-            </li>
-            <li class="score">
-                <label class="score__name" for="score-wis">Wisdom</label>
-                <input class="field__input score__input" type="number" id="score-wis" name="wis" min="1" max="30" value="12">
-                <p class="score__mod">Modifier <strong>+1</strong></p>
-            </li>
-            <li class="score">
-                <label class="score__name" for="score-cha">Charisma</label>
-                <input class="field__input score__input" type="number" id="score-cha" name="cha" min="1" max="30" value="8">
-                <p class="score__mod">Modifier <strong>-1</strong></p>
-            </li>
+            <?php foreach ($builder['abilities'] as $ability): ?>
+                <?php $inputId = 'score-' . $ability['key']; ?>
+                <li class="score">
+                    <label class="score__name" for="<?= htmlspecialchars($inputId) ?>"><?= htmlspecialchars($ability['name']) ?></label>
+                    <input class="field__input score__input" type="number" id="<?= htmlspecialchars($inputId) ?>" name="<?= htmlspecialchars($ability['key']) ?>" min="1" max="30" value="<?= (int) $ability['score'] ?>">
+                    <p class="score__mod">Modifier <strong><?= sprintf('%+d', $ability['modifier']) ?></strong></p>
+                </li>
+            <?php endforeach; ?>
         </ul>
     </section>
 
@@ -95,23 +73,27 @@
         <dl class="builder__summary">
             <div class="stat">
                 <dt class="stat__label">Hit Points</dt>
-                <dd class="stat__value">12</dd>
+                <dd class="stat__value"><?= (int) $builder['summary']['hitPoints'] ?></dd>
             </div>
             <div class="stat">
                 <dt class="stat__label">Passive Perception</dt>
-                <dd class="stat__value">11</dd>
+                <dd class="stat__value"><?= (int) $builder['summary']['passivePerception'] ?></dd>
             </div>
         </dl>
     </section>
 
     <nav class="builder__nav" aria-label="Builder steps">
-        <a class="button button--secondary button--small" href="#">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-left"></use></svg>
-            Back: Origin
-        </a>
-        <a class="button button--primary button--small" href="#">
-            Next: Equipment
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"></use></svg>
-        </a>
+        <?php if ($previousStep !== null): ?>
+            <a class="button button--secondary button--small" href="#">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-left"></use></svg>
+                Back: <?= htmlspecialchars($previousStep) ?>
+            </a>
+        <?php endif; ?>
+        <?php if ($nextStep !== null): ?>
+            <a class="button button--primary button--small" href="#">
+                Next: <?= htmlspecialchars($nextStep) ?>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"></use></svg>
+            </a>
+        <?php endif; ?>
     </nav>
 </div>

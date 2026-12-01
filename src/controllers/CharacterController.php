@@ -21,7 +21,58 @@ final class CharacterController extends AppController
     {
         $this->render('characters/create', [
             'pageTitle' => 'Hero Builder',
+            'builder' => $this->buildDraft(),
         ]);
+    }
+
+    /**
+     * Mock character draft on the "Abilities" step until the CRUD stage
+     * (later: the draft is stored and each step is a form posting to the server).
+     *
+     * @return array<string, mixed>
+     */
+    private function buildDraft(): array
+    {
+        $scores = [
+            'str' => ['name' => 'Strength', 'score' => 15],
+            'dex' => ['name' => 'Dexterity', 'score' => 13],
+            'con' => ['name' => 'Constitution', 'score' => 14],
+            'int' => ['name' => 'Intelligence', 'score' => 10],
+            'wis' => ['name' => 'Wisdom', 'score' => 12],
+            'cha' => ['name' => 'Charisma', 'score' => 8],
+        ];
+
+        $abilities = [];
+        foreach ($scores as $key => $ability) {
+            $abilities[] = [
+                'key' => $key,
+                'name' => $ability['name'],
+                'score' => $ability['score'],
+                'modifier' => $this->abilityModifier($ability['score']),
+            ];
+        }
+
+        $hitDieMax = 10;
+
+        return [
+            'character' => ['name' => 'Kaelen Vance', 'race' => 'Human', 'class' => 'Fighter'],
+            'steps' => ['Identity', 'Origin', 'Abilities', 'Equipment', 'Review'],
+            'currentStep' => 3,
+            'stepTitle' => 'Ability Scores',
+            'methods' => [
+                ['value' => 'standard', 'label' => 'Standard Array'],
+                ['value' => 'point-buy', 'label' => 'Point Buy'],
+                ['value' => 'roll', 'label' => 'Roll 4d6'],
+            ],
+            'selectedMethod' => 'standard',
+            'standardArray' => [15, 14, 13, 12, 10, 8],
+            'abilities' => $abilities,
+            'summary' => [
+                // Level 1: maximum of the class hit die + CON modifier.
+                'hitPoints' => $hitDieMax + $this->abilityModifier($scores['con']['score']),
+                'passivePerception' => 10 + $this->abilityModifier($scores['wis']['score']),
+            ],
+        ];
     }
 
     public function show(int $id): void
