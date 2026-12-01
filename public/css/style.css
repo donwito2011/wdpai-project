@@ -287,6 +287,12 @@ input:focus-visible {
   accent-color: var(--color-brand);
 }
 
+.auth__switch {
+  margin: 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
 .divider--auth {
   width: 100%;
 }

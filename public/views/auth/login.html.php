@@ -50,7 +50,7 @@
         </p>
 
         <button class="button button--primary" type="submit">Log In</button>
-        <a class="button button--secondary" href="#">Create Account</a>
+        <a class="button button--secondary" href="/register">Create Account</a>
     </form>
 
     <p class="divider divider--auth">or</p>
