@@ -6,6 +6,9 @@
     <title><?= htmlspecialchars($pageTitle) ?> — Character Vault</title>
     <?php require __DIR__ . '/../partials/theme.html.php'; ?>
     <link rel="stylesheet" href="/css/style.css">
+    <?php foreach ($stylesheets ?? [] as $stylesheet): ?>
+        <link rel="stylesheet" href="<?= htmlspecialchars($stylesheet) ?>">
+    <?php endforeach; ?>
     <script src="/js/theme.js" defer></script>
 </head>
 <body class="page-centered">

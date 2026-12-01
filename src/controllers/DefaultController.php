@@ -8,9 +8,8 @@ final class DefaultController extends AppController
 {
     public function index(): void
     {
-        $this->render('home/index', [
-            'pageTitle' => 'Moja aplikacja',
-        ], null);
+        // The app has no separate landing page yet; the character folders are the main screen.
+        $this->redirect('/characters');
     }
 
     public function notFound(): void

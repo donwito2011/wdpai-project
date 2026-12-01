@@ -4,34 +4,25 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 
-RUN apk add --no-cache \
-        zlib \
-        libzip \
-        libpng \
-        libjpeg-turbo \
-        postgresql-libs \
+# PHP extensions:
+# - pdo_pgsql: PostgreSQL access through PDO (database stage)
+# - opcache:   bytecode cache
+# Add more (e.g. gd for image uploads) when a feature needs them.
+RUN apk add --no-cache postgresql-libs \
     && apk add --no-cache --virtual .build-deps \
-        zlib-dev \
-        libzip-dev \
-        libpng-dev \
-        libjpeg-turbo-dev \
         postgresql-dev \
         $PHPIZE_DEPS \
-    && docker-php-ext-configure gd --with-jpeg \
     && docker-php-ext-install -j"$(nproc)" \
         opcache \
-        zip \
-        gd \
-        bcmath \
-        pgsql \
         pdo_pgsql \
     && apk del .build-deps
 
+# Application PHP settings. Raise the upload limits when file uploads are implemented.
 RUN { \
-      echo 'memory_limit = -1'; \
-      echo 'upload_max_filesize = 512M'; \
-      echo 'post_max_size = 512M'; \
+      echo 'memory_limit = 256M'; \
+      echo 'upload_max_filesize = 8M'; \
+      echo 'post_max_size = 10M'; \
       echo 'max_file_uploads = 20'; \
-    } > /usr/local/etc/php/conf.d/mealplanner.ini
+    } > /usr/local/etc/php/conf.d/app.ini
 
-COPY . .
+# No COPY of the source: the project is mounted as a volume at /app (docker-compose.yaml).
