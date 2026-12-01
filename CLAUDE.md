@@ -5,6 +5,8 @@
 Character Vault — aplikacja do przechowywania kart postaci D&D 5e.
 Projekt zaliczeniowy WDPAI, rozwijany etapami według kolejnych laboratoriów.
 Prototyp ekranów: `.figma/Character Vault/` (PNG desktop + mobile, tylko do odczytu, poza Gitem).
+Prototyp to szkic, nie specyfikacja — nie odwzorowujemy go 1:1. Pomijaj ozdobne i fabularne
+dopiski (podtytuły, statusy, „lore”), jeśli nie niosą funkcji.
 
 ## Stack
 
@@ -17,6 +19,7 @@ Bez frameworków i zewnętrznych bibliotek.
 - `src/Routing.php` — router (`App\Routing`), `{id}` przyjmuje tylko cyfry.
 - `src/controllers/` — kontrolery (`App\Controller`), dziedziczą po `AppController`.
 - `public/views/<obszar>/<akcja>.html.php` — widoki, np. `characters/show`.
+- `public/views/partials/` — fragmenty wspólne dla wielu widoków, np. `sidebar.html.php`.
 - `public/css/style.css` — jeden wspólny arkusz.
 - `ProjectController` i widoki `project`/`projects` to przykład z laboratorium — nie rozbudowuj ich.
 
@@ -29,13 +32,20 @@ Bez frameworków i zewnętrznych bibliotek.
 - Kontroler przygotowuje dane, widok je tylko wyświetla.
 - Dane w HTML zawsze przez `htmlspecialchars()`, liczby przez `(int)`.
 - CSS: tokeny w `:root` (nazwy wg roli, np. `--color-brand`), klasy w stylu BEM,
-  mobile first, breakpoint `@media (min-width: 48rem)`. Bez stylów inline i `!important`.
+  nowe reguły tylko na istniejących tokenach. Bez stylów inline i `!important`.
+- Na razie aplikacja jest testowana na PC — styluj wersję desktopową.
 
 ## Zasady bieżącego etapu
 
 - Widoki to proste, semantyczne wireframe'y — nie kopia 1:1 desktopowego PNG.
   Uwzględniaj tylko treść obecną także w wersji mobilnej ekranu.
-- Bez sidebaru, górnego paska i dolnej nawigacji w widokach — powstaną jako osobny layout.
+- Sidebar (na podstawie desktopowego prototypu) istnieje wyłącznie jako partial
+  `public/views/partials/sidebar.html.php` — nie kopiuj jego HTML do widoków.
+  Dołączaj go w widokach aplikacji tuż po `<body class="app">`:
+  `<?php require __DIR__ . '/../partials/sidebar.html.php'; ?>`, a treść widoku w `<main class="app__content">`.
+  Nie dołączaj go do Login, 404 ani widoków z laboratorium (`home`, `project`, `projects`).
+- Sidebar jest statyczny: bez zmiennych PHP i bez wyróżniania aktywnej pozycji.
+- Bez górnego paska i dolnej nawigacji mobilnej.
 - Na razie bez POST, obsługi formularzy i logiki: przyciski `type="button"`, bez `<form method="post">`.
 - Na razie bez obrazków (`<img>`, logotypy, ikony).
 - Nowe widoki dodawaj pojedynczo i czekaj na akceptację przed następnym.
