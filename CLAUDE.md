@@ -36,6 +36,7 @@ Bez frameworków i zewnętrznych bibliotek.
 - `public/css/sidebar.css` — style sidebaru, ładowane przez layout `app`.
 - `public/css/views/<obszar>.css` — style konkretnych widoków, np. `auth.css`, `error.css`.
 - `public/js/` — skrypty dołączane w layoutach z `defer`, np. `theme.js` (przełącznik motywu w Settings).
+- `public/assets/icons/sprite.svg` — sprite ikon Lucide (`<symbol id="nazwa">`), licencja w `LICENSE-lucide.txt`.
 
 ## Konwencje kodu
 
@@ -80,7 +81,14 @@ Bez frameworków i zewnętrznych bibliotek.
     Formularze CRUD (np. Create Character) czekają na etap z PostgreSQL.
 - Przyciski, które niczego nie wysyłają, mają `type="button"`. JavaScript tylko do zachowań interfejsu
   objętych bieżącym etapem (np. motyw), bez logiki aplikacji; dynamiczna walidacja w JS to osobny, późniejszy etap.
-- Na razie bez obrazków (`<img>`, logotypy, ikony).
+- Ikony wyłącznie z **Lucide** (https://lucide.dev, licencja ISC) — jedno źródło, jeden styl.
+  - Wstawiaj przez sprite, nie kopiuj SVG do widoków:
+    `<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#heart"></use></svg>`.
+  - Brakującą ikonę dodaj do `sprite.svg` jako `<symbol id="nazwa" viewBox="0 0 24 24">` z treścią pliku
+    `https://unpkg.com/lucide-static@<wersja>/icons/<nazwa>.svg` — ta sama wersja paczki co w nagłówku sprite'a.
+  - Ikony są dekoracyjne (`aria-hidden`); znaczenie niesie tekst obok albo `aria-label` przycisku.
+    Kolor i rozmiar dziedziczą z tekstu (`.icon` w `style.css`), więc działają w obu motywach.
+- Na razie bez obrazków rastrowych i zdjęć (`<img>`, portrety, logotypy).
 - Nowe widoki dodawaj pojedynczo i czekaj na akceptację przed następnym.
 
 ## Uruchamianie i weryfikacja
